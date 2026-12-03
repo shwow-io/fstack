@@ -4,13 +4,11 @@ Every piece of T1/T2 work has a folder. T0 work has none.
 
 ## Location
 
-Every work item lives in `~/.shwow-kit/work/<slug>/`, whether it touches one repo or several, next to the worktrees in `~/.shwow-kit/worktrees/`. Nothing about the work goes into a repo except the code and tests the work changes: a work folder in the repo would sit as uncommitted files on the user's branch, and agents would have to decide whether to commit it.
-
-Work items created by earlier versions inside a repo (`.scratch/`, `.work/`) keep working where they are; their index row says where. Move one to `~/.shwow-kit/work/` only when the user asks, and never while a session is running it.
+Every work item lives in `~/.shwow-kit/work/<slug>/`, whether it touches one repo or several, with its worktrees inside it. Nothing about the work goes into a repo except the code and tests the work changes: a work folder in the repo would sit as uncommitted files on the user's branch, and agents would have to decide whether to commit it.
 
 ## Index
 
-`~/.shwow-kit/work/index.md` lists every work item, whichever location it lives in, so any session can find one:
+`~/.shwow-kit/work/index.md` lists every work item, so any session can find one:
 
 ```
 | slug | tier | location | repos | closed |
@@ -32,6 +30,7 @@ Add the row when the work item is created. `closed` is empty while the work is o
   landings.md       groups of slices that ship together and their branches (slice)
   notes.md          deviations, decisions, corrections made during the work
   evidence/         command output, screenshots, review findings
+  worktrees/<checkout>/<name>   git worktrees for this work, per checkout (dispatch, acceptance, verify, reviewers)
 ```
 
 Slug: short kebab-case description, e.g. `export-invoices-csv`. When the work already has a ticket or work item id in the conversation (the user gave one, or it's in the branch name or the issue being worked on), prefix it: `546-stripe-upgrade`, `PROJ-123-export-invoices-csv`. Use the id as the tracker writes it, lowercased only if it has letters and the repo's branches do so. Don't go looking for an id, or create one, just to name the folder.

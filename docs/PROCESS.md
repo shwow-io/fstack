@@ -41,7 +41,7 @@ Human attention goes to steps 1, 2, 3 (confirming the slices and landings, which
 
 ## Where work lives
 
-Every work item lives in `~/.shwow-kit/work/<item>/`, outside every repo, next to the worktrees. A repo only ever receives the code and tests the work changes, so the user's checkout never carries uncommitted work files.
+Every work item lives in `~/.shwow-kit/work/<slug>/`, outside every repo, with its worktrees in its own `worktrees/` folder. A repo only ever receives the code and tests the work changes, so the user's checkout never carries uncommitted work files.
 
 `~/.shwow-kit/work/index.md` lists every work item and its location, so any session can find and resume one. Acceptance checks that are code live in the repo; briefs, slices, notes and evidence live in the work item.
 
@@ -49,7 +49,7 @@ Contents of a work item are listed in [work-items.md](work-items.md). Durable de
 
 ## Isolation
 
-- Every worktree the kit creates, in any skill, goes under `~/.shwow-kit/worktrees/<checkout>/<name>`, where `<checkout>` is the folder name of the user's checkout. Never beside the checkout (`../<repo>-<name>`), inside it, or at a drive root. The one exception is a bare repo whose worktrees sit in its own folder (the `/wt` layout): new worktrees go there too. Existing sibling worktrees of a normal clone are not a convention to follow.
+- Every worktree the kit creates for a work item, in any skill, goes under `~/.shwow-kit/work/<slug>/worktrees/<checkout>/<name>`, where `<checkout>` is the folder name of the user's checkout. A worktree with no work item (a T0 fix, or `diagnose`, `verify` or a reviewer run outside one) goes under `~/.shwow-kit/worktrees/<checkout>/<name>`. Never look for a work item's worktree in `~/.shwow-kit/worktrees`. Never beside the checkout (`../<repo>-<name>`), inside it, or at a drive root. The one exception is a bare repo whose worktrees sit in its own folder (the `/wt` layout): new worktrees go there too. Existing sibling worktrees of a normal clone are not a convention to follow.
 - Parallel writers each get their own worktree there, removed once merged into the landing branch.
 - The scout reads without a worktree. Reviewers and verify that need to run code use a temporary worktree in the same place, removed afterwards; nothing touches the user's checkout.
 - Slices that need running services (ports, databases) declare it and don't run in parallel with each other.

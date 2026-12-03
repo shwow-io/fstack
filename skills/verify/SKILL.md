@@ -10,7 +10,7 @@ No change lands on a claim. It lands on evidence.
 
 ## 1. Run checks
 
-In the change's worktree. If it has none, create a temporary one at `~/.shwow-kit/worktrees/<checkout>/verify-<id>` with `git worktree add --detach`, and remove it with `git worktree remove --force` when done (never anywhere else, least of all a drive root); never switch branches or edit files in the user's checkout. In order of preference:
+In the change's worktree. If it has none, create a temporary one at `~/.shwow-kit/work/<slug>/worktrees/<checkout>/verify-<id>` (`~/.shwow-kit/worktrees/<checkout>/verify-<id>` with no work item) with `git worktree add --detach`, and remove it with `git worktree remove --force` when done (never anywhere else, least of all a drive root); never switch branches or edit files in the user's checkout. In order of preference:
 
 1. **Existing checks** that cover the change: the slice's verify command, related tests, lint, typecheck, build. Take commands from the work item's `verification.md`; if there isn't one, discover them (AGENTS.md, CLAUDE.md, README, CI config, build files) and record what you found in `verification.md`.
 2. **A new check** if nothing existing covers the change: a test, a script, or a command with expected output. Add it to the repo if it belongs there.
@@ -22,7 +22,7 @@ Save the commands and their output to `evidence/<slice-id>-checks.txt` in the wo
 
 ## 2. Independent review
 
-Start the `reviewer` subagent, described as `<slug> <slice-id> review` (the cost log matches on it), with the diff, the slice, `brief.md`, `acceptance.md`, and the checks you ran in step 1 (each command and whether it passed), so it reruns only what a finding depends on. Don't pass it the author's reasoning or your opinion. Save its findings verbatim to `evidence/<slice-id>-review.md`; a slice can't be merged without that file.
+Start the `reviewer` subagent, described as `<slug> <slice-id> review` (the cost log matches on it), with the diff, the slice, the work item folder, `brief.md`, `acceptance.md`, and the checks you ran in step 1 (each command and whether it passed), so it reruns only what a finding depends on. Don't pass it the author's reasoning or your opinion. Save its findings verbatim to `evidence/<slice-id>-review.md`; a slice can't be merged without that file.
 
 For T0 work, a reviewer is optional when the change is tiny and fully covered by a failing-then-passing test; otherwise use one.
 

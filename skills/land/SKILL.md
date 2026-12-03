@@ -18,7 +18,7 @@ Then check the landing as a whole, in its worktree: rebase or merge the current 
 
 Then, in parallel:
 
-- **Landing review:** two `reviewer` subagents on the landing's diff against the main line, one asked for the spec review and one for the standards review (described as `<slug> <landing> review-spec` and `<slug> <landing> review-standards`). Give them the diff, `brief.md`, `acceptance.md`, `landings.md` and the slice files, not the notes or your opinion. Save both verbatim, under separate headings, to `evidence/<landing>-review.md`. Report the two side by side; don't merge or rerank them. Blocking findings go back to `dispatch` as a fix slice in this landing (and through `verify`), then this step runs again; a landing still blocked after two rounds goes to the user. Skip it for a one-slice landing whose slice review already ran on the same diff, unless it's high risk.
+- **Landing review:** two `reviewer` subagents on the landing's diff against the main line, one asked for the spec review and one for the standards review (described as `<slug> <landing> review-spec` and `<slug> <landing> review-standards`). Give them the diff, the work item folder, `brief.md`, `acceptance.md`, `landings.md` and the slice files, not the notes or your opinion. Save both verbatim, under separate headings, to `evidence/<landing>-review.md`. Report the two side by side; don't merge or rerank them. Blocking findings go back to `dispatch` as a fix slice in this landing (and through `verify`), then this step runs again; a landing still blocked after two rounds goes to the user. Skip it for a one-slice landing whose slice review already ran on the same diff, unless it's high risk.
 - **Impact:** the `impact` skill on the same diff (subagents described as `<slug> <landing> impact`). Its open breaking changes and risks, and its deploy steps, become steps in the user's **Needs you** list.
 
 ## 2. Explain the diff
@@ -53,7 +53,7 @@ Pushing to or merging into the default branch always needs the user's approval o
 
 ## 5. Clean up
 
-Once it's merged or pushed: write `evidence/<landing>-shipped.txt` (the commit on the main line, or the PR's URL), then remove the landing's worktree (and its parent folder if now empty) and its local branch, and the slice branches merged into it. If later landings were built on this branch, rebase them onto the main line. When every landing is shipped, run the `compound` skill.
+Once it's merged or pushed: write `evidence/<landing>-shipped.txt` (the commit on the main line, or the PR's URL), then remove the landing's worktree, then the work item's `worktrees/<checkout>` and `worktrees/` folders if now empty (never the work item folder itself). Then delete the landing's local branch and the slice branches merged into it. If later landings were built on this branch, rebase them onto the main line. When every landing is shipped, run the `compound` skill.
 
 ## Talking to the user
 

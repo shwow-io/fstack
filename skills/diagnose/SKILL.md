@@ -8,7 +8,7 @@ argument-hint: "[symptom, or work item slug]"
 
 A cause is proven by a check that fails on this bug, on the surface where it was seen, and passes once only that cause is changed. Reading code until a theory fits is a guess, and a guess gets labelled as one.
 
-Work read-only in the user's checkout. Anything that changes code (probes, harnesses, the fix) happens in a worktree under `~/.shwow-kit/worktrees/<checkout>/diagnose-<short-name>`, or a slice's worktree when this runs inside one. Never print secrets: write `<REDACTED>` in their place, and keep credentials in env vars rather than in commands you show.
+Work read-only in the user's checkout. Anything that changes code (probes, harnesses, the fix) happens in the slice's worktree when this runs inside one; otherwise in `~/.shwow-kit/work/<slug>/worktrees/<checkout>/diagnose-<short-name>` inside a work item, or `~/.shwow-kit/worktrees/<checkout>/diagnose-<short-name>` before one exists. Never print secrets: write `<REDACTED>` in their place, and keep credentials in env vars rather than in commands you show.
 
 ## 1. Pin the symptom
 
