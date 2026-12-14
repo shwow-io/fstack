@@ -1,4 +1,4 @@
-# The shwow-kit process
+# The fstack process
 
 Agents write code faster than anyone can check it, so the amount of work that can run at once depends on how much of it can be verified and reviewed. Human time goes on framing the problem, defining what "done" means, and understanding what gets merged. Agents do the rest, in parallel, within those limits.
 
@@ -49,15 +49,15 @@ Contents of a work item are listed in [work-items.md](work-items.md). Durable de
 
 ## Isolation
 
-- Every worktree the kit creates for a work item, in any skill, goes under `~/.shwow-kit/work/<slug>/worktrees/<checkout>/<name>`, where `<checkout>` is the folder name of the user's checkout. A worktree with no work item (a T0 fix, or `diagnose`, `verify` or a reviewer run outside one) goes under `~/.shwow-kit/worktrees/<checkout>/<name>`. Never look for a work item's worktree in `~/.shwow-kit/worktrees`. Never beside the checkout (`../<repo>-<name>`), inside it, or at a drive root. The one exception is a bare repo whose worktrees sit in its own folder (the `/wt` layout): new worktrees go there too. Existing sibling worktrees of a normal clone are not a convention to follow.
+- Every worktree fstack creates for a work item, in any skill, goes under `~/.shwow-kit/work/<slug>/worktrees/<checkout>/<name>`, where `<checkout>` is the folder name of the user's checkout. A worktree with no work item (a T0 fix, or `diagnose`, `verify` or a reviewer run outside one) goes under `~/.shwow-kit/worktrees/<checkout>/<name>`. Never look for a work item's worktree in `~/.shwow-kit/worktrees`. Never beside the checkout (`../<repo>-<name>`), inside it, or at a drive root. The one exception is a bare repo whose worktrees sit in its own folder (the `/wt` layout): new worktrees go there too. Existing sibling worktrees of a normal clone are not a convention to follow.
 - Parallel writers each get their own worktree there, removed once merged into the landing branch.
 - The scout reads without a worktree. Reviewers and verify that need to run code use a temporary worktree in the same place, removed afterwards; nothing touches the user's checkout.
 - Slices that need running services (ports, databases) declare it and don't run in parallel with each other.
-- Agents work out the repo layout (plain clone, bare with worktrees, monorepo) from what they see; the kit assumes none.
+- Agents work out the repo layout (plain clone, bare with worktrees, monorepo) from what they see; fstack assumes none.
 
 ## Verification
 
-Each repo verifies differently. The kit requires verification, not a method:
+Each repo verifies differently. fstack requires verification, not a method:
 
 1. Discover what the repo already has (tests, linters, type checks, build, scripts, documented commands) and use what applies.
 2. If nothing covers the change, write a check for it.

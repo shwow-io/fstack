@@ -19,7 +19,7 @@ The user may have several work items and parallel slices going. Show them what n
 
 - **Waiting on you:** landings waiting (name what's needed: push approval, or the open PR's link); ready HITL slices with no `decision:` line (name the decision); briefs or acceptance examples awaiting confirmation. Slices approved or merged into a landing branch need nothing from the user.
 - **Started:** slices with a worktree or branch that aren't done. That may be a live worker or a stopped session; either way `dispatch` resumes them.
-- **Next:** the single next action and the command for it (`/shwow-kit:land <slug> <landing>`).
+- **Next:** the single next action and the command for it (`/fstack:land <slug> <landing>`).
 
 4. Under the table, at most three lines: anything blocked and why (the slice's `blocked:` line), and a warning if three or more landings are waiting on the user (dispatch starts no new slices until those ship).
 
@@ -45,4 +45,4 @@ Every message has the same shape, in this order, every time:
 
 Each **Needs you** step is one action, complete enough to do without reading anything above it: what to do, the exact command and where to run it (which checkout or worktree), and what to reply ("say `ship`", "say `done`"). A decision is one step: the question and the options, with your recommendation. Never end with a bare "OK?".
 
-**Needs you** holds only what the work being discussed needs: the work the user just asked about, or the work you've been running for them. While those items are pending, every later message on that work repeats them in full as first written, not shortened, so the user never has to scroll up. Items pending on other work aren't listed: at most one line before **Needs you** ("Also waiting on you: claude-gemini slice 01 decision; `/shwow-kit:status` has the detail").
+**Needs you** holds only what the work being discussed needs: the work the user just asked about, or the work you've been running for them. While those items are pending, every later message on that work repeats them in full as first written, not shortened, so the user never has to scroll up. Items pending on other work aren't listed: at most one line before **Needs you** ("Also waiting on you: claude-gemini slice 01 decision; `/fstack:status` has the detail").

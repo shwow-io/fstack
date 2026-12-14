@@ -1,15 +1,15 @@
-# shwow-kit
+# fstack
 
 A process and a Claude Code plugin for building software with coding agents: size the work, frame it, pin down what "done" means, slice it, build the slices in parallel, verify every change, and ship it in reviewable landings. The process is in [docs/PROCESS.md](docs/PROCESS.md); the skills and agents implement its steps.
 
 ## Install
 
 ```sh
-claude plugin marketplace add shwow-io/shwow-kit
-claude plugin install shwow-kit@shwow-io
+claude plugin marketplace add shwow-io/fstack
+claude plugin install fstack@shwow-io
 ```
 
-Then ask for a change as you normally would; `triage` starts the process. `/shwow-kit:status` shows what's in flight.
+Then ask for a change as you normally would; `triage` starts the process. `/fstack:status` shows what's in flight.
 
 ## Layout
 

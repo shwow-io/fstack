@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Write or rewrite a pull request description that a reviewer can understand without reading the code: the problem and the fix in plain English first, then risk, technical detail, evidence and shipping steps. Use whenever a PR is opened or its description written or improved, with or without a shwow-kit work item: 'open a PR', 'write the PR description', 'update the PR body', 'describe this change for review', 'the PR is hard to follow'."
+description: "Write or rewrite a pull request description that a reviewer can understand without reading the code: the problem and the fix in plain English first, then risk, technical detail, evidence and shipping steps. Use whenever a PR is opened or its description written or improved, with or without an fstack work item: 'open a PR', 'write the PR description', 'update the PR body', 'describe this change for review', 'the PR is hard to follow'."
 argument-hint: "[PR number or URL, branch, or work item slug and landing]"
 ---
 
@@ -11,7 +11,7 @@ A reviewer should understand what problem a change solves and how, in plain Engl
 ## 1. Gather
 
 - **The change:** the diff against its base branch (`git diff <base>...<branch>`, the commit list), or the PR's own diff when given a PR. Read enough of it to explain behaviour, not just files.
-- **Why it exists:** in order, a shwow-kit work item (`brief.md`, `design.md`, `notes.md`, `landings.md`), a spec or issue the branch or commits point to, the existing PR description, or ask the user one question: what problem does this solve?
+- **Why it exists:** in order, an fstack work item (`brief.md`, `design.md`, `notes.md`, `landings.md`), a spec or issue the branch or commits point to, the existing PR description, or ask the user one question: what problem does this solve?
 - **Evidence:** a work item's `evidence/` (checks, reviews, impact). Without one, run the repo's relevant tests yourself, and say which and with what result. Never claim a check you didn't see run.
 - **Risk:** a work item's impact report if there is one. Otherwise judge it from the diff: migrations, deletions, external calls, contracts and config others read. For a change that touches those, run the `impact` skill.
 - **The host:** GitHub, Azure DevOps or GitLab, from the remote URL, and the repo's own PR template (`.github/pull_request_template.md`, `.azuredevops/pull_request_template.md`, `docs/pull_request_template.md` and similar).
@@ -47,4 +47,4 @@ Every message has the same shape, in this order, every time:
 
 Each **Needs you** step is one action, complete enough to do without reading anything above it: what to do, the exact command and where to run it (which checkout or worktree), and what to reply ("say `ship`", "say `done`"). A decision is one step: the question and the options, with your recommendation. Never end with a bare "OK?".
 
-**Needs you** holds only what the work being discussed needs: the work the user just asked about, or the work you've been running for them. While those items are pending, every later message on that work repeats them in full as first written, not shortened, so the user never has to scroll up. Items pending on other work aren't listed: at most one line before **Needs you** ("Also waiting on you: claude-gemini slice 01 decision; `/shwow-kit:status` has the detail").
+**Needs you** holds only what the work being discussed needs: the work the user just asked about, or the work you've been running for them. While those items are pending, every later message on that work repeats them in full as first written, not shortened, so the user never has to scroll up. Items pending on other work aren't listed: at most one line before **Needs you** ("Also waiting on you: claude-gemini slice 01 decision; `/fstack:status` has the detail").

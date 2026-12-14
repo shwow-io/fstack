@@ -1,4 +1,4 @@
-"""Token use and estimated cost of a shwow-kit work item, read from Claude Code transcripts.
+"""Token use and estimated cost of an fstack work item, read from Claude Code transcripts.
 
 Usage: python cost.py <work-item-slug> [--projects DIR] [--prices FILE]
 

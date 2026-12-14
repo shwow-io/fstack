@@ -22,7 +22,7 @@ Prefer the most reliable place:
 
 1. **A test or check** in the repo, if a machine can catch it. Prefer a test of the behaviour that went wrong (render a negative total in every format) over a grep for the code that caused it.
 2. **A repo instruction** (AGENTS.md / CLAUDE.md), if it's a fact about this repo agents can't discover by reading it: a non-obvious command, a gotcha, where something lives. One line each.
-3. **A change to a shwow-kit skill or agent**, if the process itself went wrong. Describe the change for the user to make in the kit; don't edit the installed plugin.
+3. **A change to an fstack skill or agent**, if the process itself went wrong. Describe the change for the user to make in fstack; don't edit the installed plugin.
 4. **The user's personal instructions**, if it's about how they want to work with agents generally.
 
 Don't add instructions that restate what the code or README already makes clear, and don't add emphasis to lines agents already ignore; make those a check instead.
@@ -45,4 +45,4 @@ Every message has the same shape, in this order, every time:
 
 Each **Needs you** step is one action, complete enough to do without reading anything above it: what to do, the exact command and where to run it (which checkout or worktree), and what to reply ("say `ship`", "say `done`"). A decision is one step: the question and the options, with your recommendation. Never end with a bare "OK?".
 
-**Needs you** holds only what the work being discussed needs: the work the user just asked about, or the work you've been running for them. While those items are pending, every later message on that work repeats them in full as first written, not shortened, so the user never has to scroll up. Items pending on other work aren't listed: at most one line before **Needs you** ("Also waiting on you: claude-gemini slice 01 decision; `/shwow-kit:status` has the detail").
+**Needs you** holds only what the work being discussed needs: the work the user just asked about, or the work you've been running for them. While those items are pending, every later message on that work repeats them in full as first written, not shortened, so the user never has to scroll up. Items pending on other work aren't listed: at most one line before **Needs you** ("Also waiting on you: claude-gemini slice 01 decision; `/fstack:status` has the detail").

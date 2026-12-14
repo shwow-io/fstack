@@ -3,10 +3,10 @@
   "owner": {
     "name": "shwow-io"
   },
-  "description": "shwow-kit agent workflow plugin",
+  "description": "fstack agent workflow plugin",
   "plugins": [
     {
-      "name": "shwow-kit",
+      "name": "fstack",
       "source": "./",
       "description": "A process and toolkit for building software with coding agents."
     }
