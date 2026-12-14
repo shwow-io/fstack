@@ -26,13 +26,13 @@ When torn between two tiers, pick the lower and say what would bump it up.
 
 **A bug whose cause isn't proven yet** (something broken, flaky or slow, with no obvious single-line cause): run the `diagnose` skill first, whatever the tier. Its proven cause and failing check are what the fix, or the work item, starts from.
 
-**T0:** no work item. Do it now, in a worktree at `~/.shwow-kit/worktrees/<checkout>/<short-name>` (never the user's checkout or a folder beside it):
+**T0:** no work item. Do it now, in a worktree at `~/.fstack/worktrees/<checkout>/<short-name>` (never the user's checkout or a folder beside it):
 1. Write a test that reproduces the problem and run it: show it failing before changing code. Only if no test fits, reproduce by hand or name the check that will prove the fix.
 2. Make the change.
 3. Verify (the `verify` skill's rules apply: evidence, not claims).
 4. Land it the way the repo does it.
 
-**T1 / T2:** read `~/.shwow-kit/work/index.md` first. If a row looks like the same work and its `repos` include this repo, offer to resume it. Never write into a slug folder that already exists. Then create the work item following `${CLAUDE_PLUGIN_ROOT}/docs/work-items.md` (in `~/.shwow-kit/work/<slug>/`, index row; a ticket or work item id already in the conversation prefixes the slug). Print two or three lines (tier and why, work item path, framing is next) before starting the `frame` skill, unless the user wants to stop there.
+**T1 / T2:** read `~/.fstack/work/index.md` first. If a row looks like the same work and its `repos` include this repo, offer to resume it. Never write into a slug folder that already exists. Then create the work item following `${CLAUDE_PLUGIN_ROOT}/docs/work-items.md` (in `~/.fstack/work/<slug>/`, index row; a ticket or work item id already in the conversation prefixes the slug). Print two or three lines (tier and why, work item path, framing is next) before starting the `frame` skill, unless the user wants to stop there.
 
 ## Output
 

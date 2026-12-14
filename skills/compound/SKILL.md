@@ -29,11 +29,11 @@ Don't add instructions that restate what the code or README already makes clear,
 
 ## 4. Propose, then apply
 
-Show the user a short list: lesson, proposed fix, where. Apply only what they approve. Record the outcome in `notes.md`, set the work item's `closed` to `done` in `~/.shwow-kit/work/index.md`.
+Show the user a short list: lesson, proposed fix, where. Apply only what they approve. Record the outcome in `notes.md`, set the work item's `closed` to `done` in `~/.fstack/work/index.md`.
 
 ## Measures
 
-Append one line to `~/.shwow-kit/metrics.md` when you show the proposals, whether or not any are approved: date, work item, tier, slices, review rounds, corrections, estimated cost (US$, from `evidence/cost.md`), reverts or defects found later (fill in later if unknown). This is what tells the user whether to run more in parallel.
+Append one line to `~/.fstack/metrics.md` when you show the proposals, whether or not any are approved: date, work item, tier, slices, review rounds, corrections, estimated cost (US$, from `evidence/cost.md`), reverts or defects found later (fill in later if unknown). This is what tells the user whether to run more in parallel.
 
 ## Talking to the user
 

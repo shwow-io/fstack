@@ -15,7 +15,7 @@ import sys
 
 # US$ per million tokens: input, output, cache read, cache write.
 # Cache writes are priced at the 1-hour rate (2x input), which Claude Code uses.
-# Override with --prices (same shape) or ~/.shwow-kit/prices.json.
+# Override with --prices (same shape) or ~/.fstack/prices.json.
 PRICES = {
     "claude-fable-5-2": (8.00, 40.00, 0.20, 16.00),
     "claude-opus-5-5": (4.00, 20.00, 0.20, 8.00),
@@ -82,7 +82,7 @@ def main():
     a = ap.parse_args()
 
     prices = dict(PRICES)
-    for pf in [pathlib.Path.home() / ".shwow-kit" / "prices.json", a.prices]:
+    for pf in [pathlib.Path.home() / ".fstack" / "prices.json", a.prices]:
         if pf and pathlib.Path(pf).is_file():
             prices.update({k: tuple(v) for k, v in json.loads(pathlib.Path(pf).read_text()).items()})
 
@@ -141,7 +141,7 @@ def main():
     print(f"Subagents: US${agents_cost:.2f}. Coordinator sessions ({len(sessions)}, whole sessions): US${coord_cost:.2f}, {coord_tokens:,} tokens.")
     print(f"Total: US${agents_cost + coord_cost:.2f}. Estimates at API prices; a subscription bills differently.")
     if unpriced:
-        print(f"No price for: {', '.join(sorted(unpriced))} (add to ~/.shwow-kit/prices.json).")
+        print(f"No price for: {', '.join(sorted(unpriced))} (add to ~/.fstack/prices.json).")
     return 0
 
 

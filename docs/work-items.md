@@ -4,11 +4,11 @@ Every piece of T1/T2 work has a folder. T0 work has none.
 
 ## Location
 
-Every work item lives in `~/.shwow-kit/work/<slug>/`, whether it touches one repo or several, with its worktrees inside it. Nothing about the work goes into a repo except the code and tests the work changes: a work folder in the repo would sit as uncommitted files on the user's branch, and agents would have to decide whether to commit it.
+Every work item lives in `~/.fstack/work/<slug>/`, whether it touches one repo or several, with its worktrees inside it. Nothing about the work goes into a repo except the code and tests the work changes: a work folder in the repo would sit as uncommitted files on the user's branch, and agents would have to decide whether to commit it.
 
 ## Index
 
-`~/.shwow-kit/work/index.md` lists every work item, so any session can find one:
+`~/.fstack/work/index.md` lists every work item, so any session can find one:
 
 ```
 | slug | tier | location | repos | closed |

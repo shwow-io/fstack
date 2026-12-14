@@ -10,7 +10,7 @@ The user may have several work items and parallel slices going. Show them what n
 
 ## Overview (no slug given)
 
-1. Read `~/.shwow-kit/work/index.md`. If it doesn't exist, say there is no tracked work and stop.
+1. Read `~/.fstack/work/index.md`. If it doesn't exist, say there is no tracked work and stop.
 2. For each row with `closed` empty, open its location and work out the state of every slice and landing, and the work item's step, from the files and git, using State in `${CLAUDE_PLUGIN_ROOT}/docs/work-items.md`. Don't trust any status written in a file; older work items may still have one. If the location is missing, mark the row `missing` in the reply (don't delete it).
 3. Reply with one table (the user's steps for the top items go in **Needs you** at the end): items with something waiting on you or blocked first, then items with work started, then the rest; `missing` rows last.
 
