@@ -13,7 +13,7 @@ Then ask for a change as you normally would; `triage` starts the process. `/fsta
 
 ## Layout
 
-- `skills/`: one folder per process step (`SKILL.md` plus templates and references)
+- `skills/`: one folder per process step (`SKILL.md` plus templates and references), plus `ask-codex` for handing a task to Codex
 - `agents/`: subagents (worker, reviewer, scout, researcher)
 - `scripts/cost.py`: token use and estimated cost per work item, from Claude Code transcripts
 - `docs/`: the process and the work-item format
