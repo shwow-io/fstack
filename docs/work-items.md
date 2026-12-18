@@ -30,6 +30,7 @@ Add the row when the work item is created. `closed` is empty while the work is o
   landings.md       groups of slices that ship together and their branches (slice)
   notes.md          deviations, decisions, corrections made during the work
   evidence/         command output, screenshots, review findings
+  handoffs/         notes for the next session when one stops mid-work (handoff)
   worktrees/<checkout>/<name>   git worktrees for this work, per checkout (dispatch, acceptance, verify, reviewers)
 ```
 

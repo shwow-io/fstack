@@ -43,6 +43,8 @@ Human attention goes to steps 1, 2, 3 (confirming the slices and landings, which
 
 Every work item lives in `~/.fstack/work/<slug>/`, outside every repo, with its worktrees in its own `worktrees/` folder. A repo only ever receives the code and tests the work changes, so the user's checkout never carries uncommitted work files.
 
+Handoffs between sessions go in the work item's `handoffs/` folder, or in `~/.fstack/handoffs/<checkout>/` when there is no work item.
+
 `~/.fstack/work/index.md` lists every work item and its location, so any session can find and resume one. Acceptance checks that are code live in the repo; briefs, slices, notes and evidence live in the work item.
 
 Contents of a work item are listed in [work-items.md](work-items.md). Durable decisions become ADRs in the affected repo when that repo keeps ADRs.
@@ -96,5 +98,5 @@ Checked weekly: merged slices, cost per slice (from `scripts/cost.py`), median c
 | Impact | `impact` skill, on the plan (frame) and on each landing (land) |
 | Land | `land` skill: whole-landing checks, spec and standards reviews (`reviewer`), impact, plain-English explanation, PR description from the `pr` skill |
 | Compound | `compound` skill, with `scripts/cost.py` for each work item's cost |
-| Status and resume | `status` skill |
+| Status and resume | `status` skill; `handoff` skill to pass a session's knowledge to the next |
 | Side work | `scout` and `researcher` agents, `cleanup` skill |

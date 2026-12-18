@@ -27,7 +27,7 @@ Don't list closed items unless asked.
 
 ## Resume (slug given, or the user picks one)
 
-1. Find the row and open the work item. Read `brief.md`, `landings.md`, the slice files, and the latest entries in `notes.md`.
+1. Find the row and open the work item. Read `brief.md`, `landings.md`, the slice files, the latest entries in `notes.md`, and the newest file in `handoffs/` if there is one (it holds what the last session knew that the files don't; check its claims against git before relying on them).
 2. Work out the step as in the overview.
 3. Tell the user in two or three lines where it stands and what you'll do next, then invoke that step's skill rather than doing the step yourself (for slices not done, that is `dispatch`, which starts or resumes workers; don't implement a slice in this session).
 
