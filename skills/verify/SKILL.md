@@ -18,7 +18,7 @@ In the change's worktree. If it has none, create a temporary one at `~/.fstack/w
 
 If nothing executable fits (docs, prose, some config), step 2 below is the verification.
 
-Save the commands and their output to `evidence/<slice-id>-checks.txt` in the work item (for T0 work, show it in the reply), also when the user only asked "is it done?". Report failures as failures; don't fix them here, send them back to the worker or the user, and skip step 2 until they are fixed. Exception: when nothing executable fits, step 2 is the verification and always runs.
+Save the commands and their output to `evidence/<slice-id>-checks.txt` in the work item (for T0 work, show it in the reply), also when the user only asked "is it done?". Report failures as failures; don't fix them here, send them back to the worker or the user, and skip step 2 until they are fixed. Exception: when nothing executable fits, step 2 is the verification and always runs. Also, when every failure comes from outside the change (a registry's rate limit, a service that's down, a shared environment someone else holds) and the log shows it, start step 2 alongside the rerun; the slice still can't merge until its checks pass.
 
 ## 2. Independent review
 
